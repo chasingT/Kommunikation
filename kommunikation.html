@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kommunikation Master | E-Phase & Oberstufe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Garantierte Lücke oben für alle Sektionen, damit die Nav nichts verdeckt */
+        section {
+            scroll-margin-top: 100px;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #eef2ff, #f8fafc);
+        }
+        .model-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .model-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        .quiz-option {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #f5f3ff;
+        }
+        .correct { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #166534; }
+        .wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 leading-relaxed">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50 px-6 py-4" id="main-nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="scrollToSection('home')">
+                <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">K</div>
+                <span class="font-bold text-xl tracking-tight text-indigo-950">Kommunikation<span class="text-indigo-600">Pro</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-slate-600 text-sm">
+                <a href="javascript:void(0)" onclick="scrollToSection('home')" class="hover:text-indigo-600 transition">Start</a>
+                <a href="javascript:void(0)" onclick="scrollToSection('modelle')" class="hover:text-indigo-600 transition">Modelle</a>
+                <a href="javascript:void(0)" onclick="scrollToSection('analyse')" class="hover:text-indigo-600 transition">Analyse-Guide</a>
+                <a href="javascript:void(0)" onclick="scrollToSection('quiz-section')" class="hover:text-indigo-600 transition">Quiz-Master</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleDarkMode()" class="p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-4">Deutsch Sekundarstufe II</span>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">
+                Kommunikation verstehen <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500">& souverän analysieren.</span>
+            </h1>
+            <p class="text-lg text-slate-600 mb-10 leading-relaxed max-w-2xl mx-auto">
+                Die E-Phase ist der Grundstein für dein Abitur. Hier lernst du die Mechanismen hinter jedem Wort, jedem Blick und jedem Schweigen.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="scrollToSection('modelle')" class="px-8 py-4 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition">Lernmodule starten</button>
+                <!-- Der fixierte Button mit JS-Scroll -->
+                <button onclick="scrollToSection('quiz-section')" class="px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-xl font-bold hover:bg-slate-50 transition border-b-4 border-slate-200 active:border-b-0 active:translate-y-1 transition-all">Wissen testen</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Models Grid -->
+    <section id="modelle" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-2">Die theoretischen Fundamente</h2>
+                <p class="text-slate-500">Von der reinen Information bis zur komplexen Beziehungsstruktur.</p>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="model-card bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 mb-6 text-xl">💬</div>
+                <h3 class="text-2xl font-bold mb-4">Schulz von Thun</h3>
+                <p class="text-slate-600 mb-6 text-sm">Das "Vier-Ohren-Modell" zeigt, warum wir oft aneinander vorbeireden. Jede Nachricht ist ein Paket mit vier Botschaften.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-start text-sm"><span class="text-indigo-500 font-bold mr-2">S</span> <strong>Sachinhalt:</strong> Daten & Fakten.</li>
+                    <li class="flex items-start text-sm"><span class="text-indigo-500 font-bold mr-2">I</span> <strong>Selbstoffenbarung:</strong> Was ich preisgebe.</li>
+                    <li class="flex items-start text-sm"><span class="text-indigo-500 font-bold mr-2">B</span> <strong>Beziehung:</strong> Wie ich zu dir stehe.</li>
+                    <li class="flex items-start text-sm"><span class="text-indigo-500 font-bold mr-2">A</span> <strong>Appell:</strong> Was ich von dir will.</li>
+                </ul>
+            </div>
+
+            <div class="model-card bg-indigo-600 p-8 rounded-3xl text-white shadow-xl shadow-indigo-100">
+                <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-white mb-6 text-xl">🧠</div>
+                <h3 class="text-2xl font-bold mb-4">Paul Watzlawick</h3>
+                <p class="text-indigo-100 mb-6 text-sm">Die 5 Axiome bilden die Basis der Kommunikationstheorie. Ein Muss für jede literarische Analyse in der Oberstufe.</p>
+                <div class="bg-white/10 p-4 rounded-xl text-xs space-y-2">
+                    <p><strong>Highlight Axiom 1:</strong> "Man kann nicht nicht kommunizieren." Jede Regung ist eine Botschaft.</p>
+                    <p><strong>Highlight Axiom 2:</strong> Inhalts- vs. Beziehungsaspekt.</p>
+                </div>
+            </div>
+
+            <div class="model-card bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                <div class="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center text-sky-600 mb-6 text-xl">📐</div>
+                <h3 class="text-2xl font-bold mb-4">Karl Bühler</h3>
+                <p class="text-slate-600 mb-6 text-sm">Das Organon-Modell betrachtet Sprache als Werkzeug. Es unterscheidet Symbol, Symptom und Signal.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-start text-sm"><span class="text-sky-500 font-bold mr-2">1</span> <strong>Darstellungsfunktion</strong> (Symbol)</li>
+                    <li class="flex items-start text-sm"><span class="text-sky-500 font-bold mr-2">2</span> <strong>Ausdrucksfunktion</strong> (Symptom)</li>
+                    <li class="flex items-start text-sm"><span class="text-sky-500 font-bold mr-2">3</span> <strong>Appellfunktion</strong> (Signal)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analyse Section -->
+    <section id="analyse" class="py-20 bg-slate-900 text-white px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Analyse-Leitfaden</h2>
+                <p class="text-slate-400">Wie gehe ich bei einer Kommunikationsanalyse vor?</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="flex space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold text-lg">Einleitung</h4>
+                            <p class="text-slate-400 text-sm italic">TATTE-Satz + Basissatz zur Kommunikationssituation.</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold text-lg">Hauptteil: Analyse</h4>
+                            <p class="text-slate-400 text-sm">Belege Modelle am Text. Achte auf nonverbale Signale.</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold text-lg">Schluss</h4>
+                            <p class="text-slate-400 text-sm">Zusammenfassung: War die Kommunikation erfolgreich?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700">
+                    <h4 class="font-bold mb-4 flex items-center">
+                        <span class="mr-2">💡</span> Klausur-Tipp
+                    </h4>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Nutze Fachbegriffe wie "eskalierende Symmetrie" oder "Beziehungsstörung".
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz-section" class="py-24 px-6">
+        <div class="max-w-3xl mx-auto bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100">
+            <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 p-8 text-white">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-3xl font-bold tracking-tight">Quiz-Master</h2>
+                    <div class="text-right">
+                        <p id="score-display" class="text-2xl font-mono font-bold">Score: 0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="quiz-container" class="p-10">
+                <div id="question-area" class="animate-fade">
+                    <div class="mb-8">
+                        <div class="h-2 w-full bg-slate-100 rounded-full mb-6">
+                            <div id="progress-bar" class="h-2 bg-indigo-600 rounded-full transition-all duration-500" style="width: 20%"></div>
+                        </div>
+                        <p id="question-text" class="text-2xl font-bold text-slate-800 leading-tight">Lade Fragen...</p>
+                    </div>
+                    <div id="options-grid" class="grid gap-4"></div>
+                </div>
+
+                <div id="result-area" class="hidden text-center py-12 animate-fade">
+                    <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">🏆</div>
+                    <h3 class="text-4xl font-bold mb-2 text-slate-900">Training beendet!</h3>
+                    <p id="final-stats" class="text-slate-500 text-lg mb-8"></p>
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="resetQuiz()" class="px-8 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition">Nochmal spielen</button>
+                        <button onclick="scrollToSection('home')" class="px-8 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition">Zurück zum Start</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-16 px-6">
+        <div class="max-w-7xl mx-auto text-center text-slate-400 text-xs">
+            <p>&copy; 2024 Deutsch-Lernplattform | Kommunikation Master.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Präzises Scrollen mit Berücksichtigung der Navigationshöhe
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            const navHeight = document.getElementById('main-nav').offsetHeight;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - navHeight - 20;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+        }
+
+        const quizData = [
+            {
+                q: "Welches Axiom nach Watzlawick thematisiert den Inhalts- und Beziehungsaspekt?",
+                options: ["1. Axiom", "2. Axiom", "4. Axiom", "5. Axiom"],
+                correct: 1
+            },
+            {
+                q: "Was versteht man unter 'inkongruenter Kommunikation'?",
+                options: ["Streit", "Widerspruch zw. Worten & Körpersprache", "Leises Sprechen", "Falsche Fakten"],
+                correct: 1
+            },
+            {
+                q: "Im Organon-Modell ist Sprache ein 'Symptom' für...",
+                options: ["...den Sachverhalt.", "...den Appell.", "...die Innerlichkeit des Senders.", "...den Empfänger."],
+                correct: 2
+            },
+            {
+                q: "Axiom 3 nach Watzlawick beschreibt...",
+                options: ["Interpunktion von Ereignisfolgen", "Nicht-Kommunikation", "Komplementäre Interaktion", "Analoge Signale"],
+                correct: 0
+            },
+            {
+                q: "Welches 'Ohr' reagiert auf die Frage 'Wie steht der andere zu mir?'",
+                options: ["Sachohr", "Appellohr", "Beziehungsohr", "Selbstoffenbarungsohr"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            const qText = document.getElementById('question-text');
+            const optionsGrid = document.getElementById('options-grid');
+            const progress = document.getElementById('progress-bar');
+            
+            progress.style.width = ((currentQuestion + 1) / quizData.length * 100) + '%';
+            qText.innerText = question.q;
+            optionsGrid.innerHTML = '';
+
+            question.options.forEach((opt, idx) => {
+                const btn = document.createElement('div');
+                btn.className = 'quiz-option p-5 border-2 border-slate-100 rounded-2xl font-semibold text-slate-700 shadow-sm flex items-center bg-white';
+                btn.innerHTML = `<span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center mr-4 text-xs text-slate-400 font-bold">${String.fromCharCode(65 + idx)}</span> ${opt}`;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx, element) {
+            const correct = quizData[currentQuestion].correct;
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+
+            if (idx === correct) {
+                element.classList.add('correct');
+                score += 20; 
+            } else {
+                element.classList.add('wrong');
+                options[correct].classList.add('correct');
+            }
+
+            document.getElementById('score-display').innerText = `Score: ${score}`;
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < quizData.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1000);
+        }
+
+        function showResults() {
+            document.getElementById('question-area').classList.add('hidden');
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('final-stats').innerText = `Dein Endergebnis: ${score} Punkte.`;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score-display').innerText = `Score: 0`;
+            document.getElementById('question-area').classList.remove('hidden');
+            document.getElementById('result-area').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.body.style.backgroundColor = isDark ? "#0f172a" : "";
+            document.body.style.color = isDark ? "#f1f5f9" : "";
+        }
+
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>
